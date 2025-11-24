@@ -1,27 +1,23 @@
-export interface MetricData {
-  timestamp: number
-  cpu: number
-  memory: number
-  activeConnections: number
-  requestRate: number
-}
+export * from './metrics-types'
+export * from './sensor-types'
 
-export interface ServerToClientEvents {
-  'metrics:update': (data: MetricData) => void
+import {
+  ClientToServerMetricsEvents,
+  ServerToClientMetricsEvents,
+} from './metrics-types'
+import {
+  ClientToServerSensorEvents,
+  ServerToClientSensorEvents,
+} from './sensor-types'
+
+export interface ServerToClientEvents
+  extends ServerToClientMetricsEvents,
+    ServerToClientSensorEvents {
   'connection:count': (count: number) => void
 }
 
-export interface ClientToServerEvents {
-  'metrics:subscribe': () => void
-  'metrics:unsubscribe': () => void
-}
-
-export interface ConnectionState {
-  isConnected: boolean
-  reconnectAttempts: number
-}
-
-export interface ChartDataPoint {
-  time: string
-  value: number
+export interface ClientToServerEvents
+  extends ClientToServerMetricsEvents,
+    ClientToServerSensorEvents {
+  ping: (callback?: () => void) => void
 }

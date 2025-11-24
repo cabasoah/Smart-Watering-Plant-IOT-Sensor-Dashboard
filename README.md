@@ -322,6 +322,10 @@ This project helped me understand:
 
 The focus is on understanding **IoT communication patterns**, **MQTT protocol**, and **real-time data visualization** with modern React applications.
 
+**Development Notes:**
+
+- `console.log` statements are intentionally left throughout the codebase for learning and debugging purposes. In production code, these would be replaced with a proper logging service (e.g., Winston, Pino) with appropriate log levels and structured logging.
+
 ---
 
 ## 🛠️ Technical Decisions

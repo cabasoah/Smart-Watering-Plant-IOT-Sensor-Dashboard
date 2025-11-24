@@ -7,6 +7,10 @@ const RootLayout = () => (
       <Link to="/metrics" className="[&.active]:font-bold">
         Metrics
       </Link>
+
+      <Link to="/sensors" className="[&.active]:font-bold">
+        Sensors
+      </Link>
     </div>
     <hr />
     <Outlet />

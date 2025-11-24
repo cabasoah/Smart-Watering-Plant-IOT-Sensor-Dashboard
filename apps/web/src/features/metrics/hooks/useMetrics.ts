@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import type { MetricData, ChartDataPoint } from '@repo/shared'
 import { useWebSocket } from '@/shared/hooks/useWebSocket'
-import { formatTimestampLocaleTimeString } from '../lib/util'
+import { formatTimestampLocaleTimeString } from '@/shared/lib/utils'
 
 const MAX_DATA_POINTS = 30 // Keep 30 seconds of data
 

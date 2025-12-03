@@ -31,6 +31,8 @@ A modern **real-time IoT monitoring platform** built with React, Node.js, Socket
 - **Pub/Sub Pattern** - Decoupled device communication
 - **QoS Levels** - Reliable message delivery
 
+![Dashboard](./docs/iot-dashboard.png)
+
 ### Monorepo
 
 - **Turborepo** - High-performance build system

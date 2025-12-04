@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { LucideIcon } from 'lucide-react'
 
 import { SensorStatus } from '../types'
@@ -23,7 +24,7 @@ const statusIndicatorStyles: Record<SensorStatus, string> = {
   critical: 'bg-red-500',
 }
 
-export function SensorCard({
+export const SensorCard = memo(function Component({
   icon: Icon,
   label,
   value,
@@ -56,4 +57,4 @@ export function SensorCard({
       </div>
     </div>
   )
-}
+})

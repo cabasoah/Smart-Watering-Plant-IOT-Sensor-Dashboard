@@ -20,6 +20,8 @@ export function useWebSocket() {
   const socketRef = useRef<TypedSocket | null>(null)
 
   useEffect(() => {
+    if (socketRef.current) return
+
     const socket: TypedSocket = io(SERVER_URL, {
       reconnection: true,
       reconnectionDelay: WEB_SOCKET_CONFIG.RECONNECTION_DELAY,
@@ -29,41 +31,52 @@ export function useWebSocket() {
 
     socketRef.current = socket
 
-    socket.on('connect', () => {
+    const handleConnect = () => {
       console.log('✅ WebSocket connected:', socket.id)
-
       setConnectionState((prev) => ({
         ...prev,
         isConnected: true,
         reconnectAttempts: 0,
       }))
-    })
+    }
 
-    socket.on('disconnect', (reason) => {
+    const handleDisconnect = (reason: string) => {
       console.log('❌ WebSocket disconnected:', reason)
       setConnectionState((prev) => ({
         ...prev,
         isConnected: false,
       }))
-    })
+    }
 
-    socket.io.on('reconnect_attempt', (attempt) => {
+    const handleReconnectAttempt = (attempt: number) => {
       setConnectionState((prev) => ({
         ...prev,
         reconnectAttempts: attempt,
       }))
-    })
+    }
 
-    socket.io.on('reconnect_failed', () => {
+    const handleReconnectFailed = () => {
       console.error('🔥 Reconnection failed')
-    })
+    }
 
-    socket.on('connect_error', (error) => {
+    const handleConnectError = (error: Error) => {
       console.error('🔥 Connection error:', error.message)
-    })
+    }
+
+    socket.on('connect', handleConnect)
+    socket.on('disconnect', handleDisconnect)
+    socket.io.on('reconnect_attempt', handleReconnectAttempt)
+    socket.io.on('reconnect_failed', handleReconnectFailed)
+    socket.on('connect_error', handleConnectError)
 
     return () => {
+      socket.off('connect', handleConnect)
+      socket.off('disconnect', handleDisconnect)
+      socket.io.off('reconnect_attempt', handleReconnectAttempt)
+      socket.io.off('reconnect_failed', handleReconnectFailed)
+      socket.off('connect_error', handleConnectError)
       socket.disconnect()
+      socketRef.current = null
     }
   }, [])
 

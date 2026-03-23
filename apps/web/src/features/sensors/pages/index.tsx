@@ -4,6 +4,7 @@ import { SensorGrid } from '../components/SensorGrid'
 import { SensorStatus } from '../components/SensorStatus'
 import { SensorSkeleton } from '../components/SensorSkeleton'
 import { EmptyState } from '../components/EmptyState'
+import { PlantHealthBanner } from '../components/PlantHealthBanner'
 
 export function SensorsPage() {
   const { data } = useSensors()
@@ -30,6 +31,9 @@ export function SensorsPage() {
             lastUpdate={data?.timestamp ?? null}
           />
         </div>
+
+        {/* The New Hero Banner */}
+        <PlantHealthBanner data={data} />
 
         {data ? (
           <SensorGrid data={data} />

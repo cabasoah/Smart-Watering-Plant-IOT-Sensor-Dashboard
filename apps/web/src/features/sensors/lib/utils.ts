@@ -31,3 +31,14 @@ export function getDataFreshnessStatus(timestamp: number): SensorStatus {
   if (ageInSeconds > 5) return 'warning'
   return 'normal'
 }
+
+export type PlantHealthState = 'under-watered' | 'optimal' | 'over-watered' | 'analyzing';
+
+export const getPlantHealthStatus = (humidity: number | undefined): PlantHealthState => {
+  if (humidity === undefined) return 'analyzing';
+  
+  // You can adjust these thresholds based on your specific plant
+  if (humidity < 30) return 'under-watered';
+  if (humidity >= 30 && humidity <= 65) return 'optimal';
+  return 'over-watered'; // Humidity > 65
+}

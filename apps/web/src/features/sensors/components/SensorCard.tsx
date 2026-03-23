@@ -6,7 +6,7 @@ import { SensorStatus } from '../types'
 interface SensorCardProps {
   icon: LucideIcon
   label: string
-  value: number
+  value: number | string
   unit: string
   status: SensorStatus
   iconColor: string
@@ -45,7 +45,7 @@ export const SensorCard = memo(function Component({
             <p className="text-sm font-medium text-gray-600">{label}</p>
             <div className="mt-1 flex items-baseline gap-1">
               <span className="text-3xl font-bold text-gray-900">
-                {value.toFixed(2)}
+                {typeof value === 'number' ? value.toFixed(2) : value}
               </span>
               <span className="text-lg font-medium text-gray-500">{unit}</span>
             </div>

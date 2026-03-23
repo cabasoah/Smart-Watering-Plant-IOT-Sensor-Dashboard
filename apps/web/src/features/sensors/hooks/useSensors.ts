@@ -7,6 +7,7 @@ const BUFFER_INTERVAL = 1000 // Update UI every 1 second max
 
 interface UseSensorsReturn {
   data: SensorData | null
+  isConnected: boolean
 }
 
 export function useSensors(): UseSensorsReturn {
@@ -46,7 +47,8 @@ export function useSensors(): UseSensorsReturn {
         }, BUFFER_INTERVAL)
       }
     }
-
+ 
+    // ensure backend (socket.ts) emits 'sensors:update'
     on('sensors:update', handleSensorsUpdate)
 
     return () => {
@@ -63,5 +65,5 @@ export function useSensors(): UseSensorsReturn {
     }
   }, [connectionState.isConnected, on, off, emit])
 
-  return { data }
+  return { data, isConnected: connectionState.isConnected}
 }

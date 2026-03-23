@@ -92,6 +92,8 @@ export class MqttService {
       humidity: Number((40 + Math.random() * 40).toFixed(2)),
       pressure: Number((1000 + Math.random() * 50).toFixed(2)),
       light: Number((Math.random() * 1000).toFixed(2)),
+      altitude: Number((-50 + Math.random() * 10).toFixed(2)), 
+      pumpActive: Math.random() > 0.8,
     }
   }
 

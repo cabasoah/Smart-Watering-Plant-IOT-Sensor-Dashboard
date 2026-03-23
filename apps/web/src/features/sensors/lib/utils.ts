@@ -1,14 +1,14 @@
 import { SensorStatus } from '../types'
 
 export function getTemperatureStatus(temperature: number): SensorStatus {
-  if (temperature < 15 || temperature > 30) return 'critical'
-  if (temperature < 18 || temperature > 27) return 'warning'
+  if (temperature < 15 || temperature > 32) return 'critical'
+  if (temperature < 18 || temperature > 28) return 'warning'
   return 'normal'
 }
 
 export function getHumidityStatus(humidity: number): SensorStatus {
-  if (humidity < 30 || humidity > 70) return 'critical'
-  if (humidity < 40 || humidity > 60) return 'warning'
+  if (humidity < 25 || humidity > 85) return 'critical'
+  if (humidity < 40 || humidity > 75) return 'warning'
   return 'normal'
 }
 
@@ -19,7 +19,8 @@ export function getPressureStatus(pressure: number): SensorStatus {
 }
 
 export function getLightStatus(light: number): SensorStatus {
-  if (light < 100 || light > 800) return 'warning'
+  if (light < 100 || light > 10000) return 'critical'
+  if (light < 250 || light > 5000) return 'warning'
   return 'normal'
 }
 

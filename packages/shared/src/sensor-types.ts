@@ -3,7 +3,9 @@ export interface SensorData {
   temperature: number
   humidity: number
   pressure: number
-  light: number
+  light: number //lux
+  altitude: number      
+  pumpActive: boolean // Automated Water pump
 }
 
 export interface ServerToClientSensorEvents {

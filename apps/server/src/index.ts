@@ -4,11 +4,10 @@ import { Server } from 'socket.io'
 import cors from 'cors'
 
 import type { ServerToClientEvents, ClientToServerEvents } from '@repo/shared'
-import { WEB_SOCKET_CONFIG } from '@repo/shared'
 import { ConnectionManager } from './services/connection-manager'
 import { MqttService } from './services/mqtt-service'
 import { socketListener, isSocketSubscribedToSensors } from './socket'
-import { SERVER_CONFIG, MQTT_CONFIG } from './config'
+import { SERVER_CONFIG, MQTT_CONFIG, WEB_SOCKET_CONFIG } from './config'
 
 const app = express()
 app.use(cors())

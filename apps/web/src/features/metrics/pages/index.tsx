@@ -20,27 +20,27 @@ interface MetricConfig {
 
 const METRIC_CARDS: MetricConfig[] = [
   {
-    title: 'CPU usage',
+    title: 'Temperature',
     getValue: ({ currentMetrics }) => currentMetrics?.cpu ?? 0,
-    unit: '%',
+    unit: 'C',
     type: 'cpu',
   },
   {
-    title: 'Memory usage',
+    title: 'Humidity',
     getValue: ({ currentMetrics }) => currentMetrics?.memory ?? 0,
-    unit: '%',
+    unit: '',
     type: 'memory',
   },
   {
-    title: 'Active connections',
+    title: 'Pressure',
     getValue: ({ connectionCount }) => connectionCount,
-    unit: 'clients',
+    unit: '',
     type: 'connections',
   },
   {
-    title: 'Request rate',
+    title: 'Altitude',
     getValue: ({ currentMetrics }) => currentMetrics?.requestRate ?? 0,
-    unit: 'req/s',
+    unit: '',
     type: 'requests',
   },
 ]
@@ -119,7 +119,7 @@ export function MetricsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Suspense fallback={<ChartSkeleton />}>
             <MetricsChart
-              title="CPU usage over time"
+              title="Temperature over time"
               data={cpuHistory}
               color="#ef4444"
               unit="%"
@@ -128,7 +128,7 @@ export function MetricsPage() {
 
           <Suspense fallback={<ChartSkeleton />}>
             <MetricsChart
-              title="Memory usage over time"
+              title="Humidity over time"
               data={memoryHistory}
               color="#3b82f6"
               unit="%"

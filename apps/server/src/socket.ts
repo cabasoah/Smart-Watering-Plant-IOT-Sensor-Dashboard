@@ -1,11 +1,8 @@
 import { Socket } from 'socket.io'
 import { ConnectionManager } from './services/connection-manager'
 import { MetricsGenerator } from './services/metrics-generator'
-import {
-  ClientToServerEvents,
-  ServerToClientEvents,
-  WEB_SOCKET_CONFIG,
-} from '@repo/shared'
+import { ClientToServerEvents, ServerToClientEvents } from '@repo/shared'
+import { WEB_SOCKET_CONFIG } from './config'
 
 const metricsGenerator = new MetricsGenerator()
 
